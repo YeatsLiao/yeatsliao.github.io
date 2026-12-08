@@ -8,8 +8,156 @@
 #   featured: true 时置顶到"精选项目"大卡区（建议保持 2-3 个）；其余项目统一紧凑小卡，不带封面
 #   repo:     GitHub 仓库（用户名/仓库名），仅精选项目用于 OpenGraph 封面兜底，非 GitHub 项目不填
 #   image:    项目截图，放 images/projects/ 下（选填，仅精选项目展示，优先于 OpenGraph）
+#   stars:    项目整体 Star 快照（选填，不代表个人贡献量）
+#   role / contribution: 本人角色与具体贡献（zh/en 双语，选填）
+#   evidence: 公开 PR、提交或 Issue 链接，包含 label（zh/en）和 url（选填）
+
+verified_on: "2026-12-08"
 
 categories:
+  - id: contributions
+    name:
+      zh: 开源贡献
+      en: Open Source Contributions
+    items:
+      - name: SoduWork
+        repo: mdiri-ai/SoduWork
+        featured: true
+        link: https://github.com/mdiri-ai/SoduWork
+        stars: "10,279"
+        desc:
+          zh: 支持多种 Agent 运行底座与私有化部署的 AI 协作平台。
+          en: An AI collaboration platform with multiple agent harnesses and self-hosted deployment.
+        role:
+          zh: 代码贡献 · 2 个 PR 已合并
+          en: Code contributor · 2 merged PRs
+        contribution:
+          zh: 修复权限确认卡片无法恢复，以及“晚上 12 点”误解析为中午的问题。
+          en: Fixed stuck permission cards and evening-midnight scheduling that was incorrectly parsed as noon.
+        evidence:
+          - label: { zh: "权限卡片修复 #849", en: "Permission recovery #849" }
+            url: https://github.com/mdiri-ai/SoduWork/pull/849
+          - label: { zh: "时间解析修复 #996", en: "Midnight scheduling #996" }
+            url: https://github.com/mdiri-ai/SoduWork/pull/996
+        tags: [AI Agent, JavaScript, Open Source]
+      - name: Eclipse Jifa
+        repo: eclipse-jifa/jifa
+        featured: true
+        link: https://github.com/eclipse-jifa/jifa
+        stars: "676"
+        desc:
+          zh: 面向 Java 的在线诊断工具，支持堆转储、GC 日志、线程转储与 JFR 分析。
+          en: An online Java diagnostic tool for heap dumps, GC logs, thread dumps, and JFR recordings.
+        role:
+          zh: 文档贡献 · 1 个 PR 已合并
+          en: Documentation contributor · 1 merged PR
+        contribution:
+          zh: 根据近期代码变更同步项目文档，完善文档与实际功能的一致性。
+          en: Updated project documentation to match recent code changes.
+        evidence:
+          - label: { zh: "文档同步 #393", en: "Documentation update #393" }
+            url: https://github.com/eclipse-jifa/jifa/pull/393
+        tags: [Java, Diagnostics, Documentation]
+      - name: 仓颉运行时 / Cangjie Runtime
+        link: https://atomgit.com/Cangjie/cangjie_runtime
+        desc:
+          zh: 仓颉编程语言的运行时与标准库。
+          en: The runtime and standard library of the Cangjie programming language.
+        role:
+          zh: 性能优化 · PR 已合并
+          en: Performance optimization · merged PR
+        contribution:
+          zh: 优化 LinkedList 的 addLast、removeFirst 等热点操作。
+          en: Optimized hot LinkedList operations including addLast and removeFirst.
+        evidence:
+          - label: { zh: "LinkedList 优化 #1616", en: "LinkedList optimization #1616" }
+            url: https://atomgit.com/Cangjie/cangjie_runtime/merge_requests/1616
+        tags: [Cangjie, Performance, AtomGit]
+      - name: plist4cj
+        link: https://atomgit.com/cj-awesome/plist4cj
+        desc:
+          zh: Java dd-plist 库的仓颉适配版本，用于解析与生成 Apple 属性列表。
+          en: A Cangjie adaptation of Java's dd-plist library for reading and writing Apple property lists.
+        role:
+          zh: 移植适配 · 2 个 PR 已合并
+          en: Porting contributor · 2 merged PRs
+        contribution:
+          zh: 完成 LTS 1.0.5 与 STS 1.1.3 的适配贡献，合入社区主仓库。
+          en: Contributed adaptations for LTS 1.0.5 and STS 1.1.3 to the community repository.
+        evidence:
+          - label: { zh: "LTS 适配 #1", en: "LTS adaptation #1" }
+            url: https://atomgit.com/cj-awesome/plist4cj/merge_requests/1
+          - label: { zh: "STS 适配 #2", en: "STS adaptation #2" }
+            url: https://atomgit.com/cj-awesome/plist4cj/merge_requests/2
+        tags: [Cangjie, Library, AtomGit]
+      - name: TDengine
+        repo: taosdata/TDengine
+        link: https://github.com/taosdata/TDengine
+        stars: "25,222"
+        desc:
+          zh: 面向物联网等场景的时序数据平台。
+          en: A time-series data platform for IoT and other workloads.
+        role:
+          zh: 文档问题反馈
+          en: Documentation feedback
+        contribution:
+          zh: 反馈云服务文档中 InfluxDB 数据源的术语与中英文表述不一致问题。
+          en: Reported inconsistent InfluxDB terminology between the Chinese and English cloud documentation.
+        evidence:
+          - label: { zh: "文档反馈 Issue #26076", en: "Documentation issue #26076" }
+            url: https://github.com/taosdata/TDengine/issues/26076
+        tags: [Time Series, IoT, Documentation]
+      - name: MindNLP / MindAct
+        repo: candle-org/MindAct
+        link: https://github.com/candle-org/MindAct
+        stars: "921"
+        desc:
+          zh: MindNLP 社区模型迁移实践；原上游地址现已转向 MindAct 仓库。
+          en: A model-porting practice in the MindNLP community; the former upstream URL now redirects to MindAct.
+        role:
+          zh: 历史 PR · 已关闭，未合并
+          en: Historical PR · closed without merging
+        contribution:
+          zh: 提交 Mimi 模型迁移 PR，保留作为社区实践记录。
+          en: Submitted a Mimi model-porting PR, retained here as a community practice record.
+        evidence:
+          - label: { zh: "模型迁移 PR #1940", en: "Model-porting PR #1940" }
+            url: https://github.com/candle-org/MindAct/pull/1940
+        tags: [MindSpore, Model Porting, Community]
+      - name: 昇腾 Model Agent
+        link: https://atomgit.com/Ascend/model-agent
+        desc:
+          zh: 面向昇腾模型适配、调优与部署的 Agent 项目。
+          en: An agent project for model adaptation, optimization, and deployment on Ascend.
+        role:
+          zh: 贡献进行中 · 2 个 PR 待合并
+          en: In progress · 2 open PRs
+        contribution:
+          zh: 提交执行前意图闸门，以及经验库校验、导出与跨机合并功能。
+          en: Submitted an intent guard and experience-library validation, export, and cross-machine merging.
+        evidence:
+          - label: { zh: "意图闸门 #6018", en: "Intent guard #6018" }
+            url: https://atomgit.com/Ascend/model-agent/merge_requests/6018
+          - label: { zh: "经验库 #6150", en: "Experience library #6150" }
+            url: https://atomgit.com/Ascend/model-agent/merge_requests/6150
+        tags: [Ascend, Agent, AtomGit]
+  - id: engineering
+    name:
+      zh: 工程实践
+      en: Engineering Practice
+    items:
+      - name: 物联网平台交付经验
+        desc:
+          zh: 公司内部项目中的设备接入、消息通信与平台部署实践。
+          en: Device integration, messaging, and platform deployment in internal company projects.
+        role:
+          zh: 团队项目 · 工程交付
+          en: Team project · engineering delivery
+        contribution:
+          zh: 围绕环境配置、容器化部署、升级回滚和现场问题排查，整理交付流程与使用说明。
+          en: Documented delivery workflows and operating instructions for environment setup, containerized deployment, upgrades, rollback, and on-site troubleshooting.
+        tags: [IoT, MQTT, Docker, Engineering]
+
   - id: ai
     name:
       zh: AI 应用
@@ -57,14 +205,6 @@ categories:
           zh: 日记创作技能：让 AI 编码智能体按个人风格与模板自动整理、撰写日记。
           en: "A journaling skill: lets AI coding agents organize and write diary entries following a personal style and template."
         tags: [Agent Skill, Journaling]
-      - name: mindnlp（社区贡献）
-        repo: YeatsLiao/mindnlp
-        featured: true
-        link: https://github.com/YeatsLiao/mindnlp
-        desc:
-          zh: 基于 MindSpore 的 NLP/LLM 框架，兼容 HuggingFace 模型与数据集，参与社区代码贡献。
-          en: A MindSpore-based NLP/LLM framework compatible with HuggingFace models and datasets; contributed code to the community.
-        tags: [MindSpore, NLP, Open Source]
 
   - id: learning
     name:
@@ -105,6 +245,13 @@ categories:
           zh: AI 编程 Agent 实践：智能体设计与应用的社区实践合集。
           en: "AI coding agent practices: a community collection of agent design and application."
         tags: [Agent, AI Coding]
+        stars: "6"
+        role:
+          zh: 仓库初始化提交作者
+          en: Repository initialization author
+        evidence:
+          - label: { zh: 初始化提交, en: Initialization commit }
+            url: https://github.com/trae-community/trae-agents/commit/8576a6ce4444e372c75e725f330a64aeb2ff7bc1
       - name: trae-mcp
         repo: trae-community/trae-mcp
         link: https://github.com/trae-community/trae-mcp
@@ -137,10 +284,24 @@ categories:
         repo: trae-community/trae-co-creation-demo-wall
         featured: true
         link: https://github.com/trae-community/trae-co-creation-demo-wall
+        stars: "4"
         desc:
           zh: TraeDemoWall 作品提交与展示平台（含国际版 trae-co-creation-demo-wall-intl）。
           en: "TraeDemoWall, a platform for submitting and showcasing community works (incl. the international edition)."
         tags: [TypeScript, Platform]
+        role:
+          zh: 社区共创 · 33 个 PR 已合并
+          en: Community co-creation · 33 merged PRs
+        contribution:
+          zh: 持续参与作品提交与管理、个人主页、访问控制、国际化及上传安全等功能建设。
+          en: Contributed work submission and management, profiles, access control, internationalization, and upload security.
+        evidence:
+          - label: { zh: "上传安全 #68", en: "Upload security #68" }
+            url: https://github.com/trae-community/trae-co-creation-demo-wall/pull/68
+          - label: { zh: "访问控制 #61", en: "Access control #61" }
+            url: https://github.com/trae-community/trae-co-creation-demo-wall/pull/61
+          - label: { zh: 全部已合并 PR, en: All merged PRs }
+            url: https://github.com/trae-community/trae-co-creation-demo-wall/pulls?q=is%3Apr+author%3AYeatsLiao+is%3Amerged
       - name: trae-co-creation-projects
         repo: trae-community/trae-co-creation-projects
         link: https://github.com/trae-community/trae-co-creation-projects
@@ -197,20 +358,52 @@ categories:
           en: "A campus tour guide and consultation system built in C, with graph-based attraction navigation and route queries."
         tags: [C, Data Structures]
 
+  - id: atomgit
+    name:
+      zh: AtomGit · 仓颉与智能体作品
+      en: AtomGit · Cangjie & Agent Projects
+    items:
+      - name: fraction4cj
+        link: https://atomgit.com/yeatsliao1/fraction4cj
+        desc:
+          zh: Fraction.js 的仓颉适配版本，提供精确的有理数运算。
+          en: A Cangjie adaptation of Fraction.js for exact rational arithmetic.
+        evidence:
+          - label: { zh: 社区组织仓库, en: Community repository }
+            url: https://atomgit.com/Cangjie-TPC/fraction4cj
+        tags: [Cangjie, Rational Arithmetic, AtomGit]
+      - name: js-to-cangjie
+        link: https://atomgit.com/yeatsliao1/js-to-cangjie
+        desc:
+          zh: 将 JS/TS 库移植到仓颉语言的助手 Skill。
+          en: An assistant skill for porting JavaScript and TypeScript libraries to Cangjie.
+        tags: [Cangjie, Agent Skill, Porting]
+      - name: 门诊电子病历智能体
+        link: https://atomgit.com/yeatsliao1/outpatient-emr-agent
+        desc:
+          zh: 将门诊录音整理成可编辑的病历草稿，含医生工作站、MCP 工具与合成录音评测集。
+          en: Turns outpatient audio into editable clinical-note drafts, with a doctor workspace, MCP tools, and synthetic audio evaluations.
+        role:
+          zh: 个人作品 · 社区收录 PR 待合并
+          en: Personal project · community PR open
+        evidence:
+          - label: { zh: "AgentsHub PR #237", en: "AgentsHub PR #237" }
+            url: https://atomgit.com/ModelEngine/AgentsHub/merge_requests/237
+        tags: [Nexent, MCP, Agent]
+      - name: model-agent-courses
+        link: https://atomgit.com/yeatsliao1/model-agent-courses
+        desc:
+          zh: Model Agent 实操课程：跑通服务、读懂 Skill、完成一次真实 PR 闭环。
+          en: Hands-on Model Agent lessons covering service setup, skills, and a real pull-request workflow.
+        tags: [Ascend, Agent, Tutorial]
+
   - id: docs
     name:
       zh: 开源库与文档
       en: Open Source Libraries & Docs
     items:
-      - name: plist4cj
-        link: https://atomgit.com/yeatsliao1/plist4cj
-        desc:
-          zh: 基于仓颉生态的 plist 解析与生成工具库：支持 XML/二进制/ASCII 三种格式，Java 库 dd-plist 的仓颉移植版本。
-          en: "A plist parsing and generation library for the Cangjie ecosystem: supports XML, binary, and ASCII formats; a Cangjie port of the Java library dd-plist."
-        tags: [Cangjie, Library, AtomGit]
       - name: rxtx-docs-cn
         repo: YeatsLiao/rxtx-docs-cn
-        featured: true
         link: https://github.com/YeatsLiao/rxtx-docs-cn
         desc:
           zh: RXTX 中文文档：为 Java 生态经典的跨平台串口/并口通信库系统性翻译整理中文文档，GitHub Pages 在线阅读。

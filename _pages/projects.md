@@ -36,7 +36,8 @@ author_profile: true
   .featured-card .featured-cover img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #f8f9fa;
     aspect-ratio: 16 / 9;
   }
   .featured-card .featured-body {
@@ -109,6 +110,47 @@ author_profile: true
     background: #f1f3f5;
     color: #495057;
   }
+  .featured-body, .project-card { min-width: 0; }
+  .featured-body .project-desc { flex: none; margin-bottom: 0.7em; }
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-bottom: 0.7em;
+    font-size: 0.78em;
+    color: #495057;
+  }
+  .project-stars strong { color: #212529; font-variant-numeric: tabular-nums; }
+  .project-role { font-weight: 600; }
+  .project-contribution {
+    margin: 0 0 0.6em;
+    font-size: 0.85em;
+    line-height: 1.7;
+    color: #343a40;
+  }
+  .project-evidence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding: 0;
+    margin: 0 0 0.8em;
+    list-style: none;
+    font-size: 0.78em;
+  }
+  .project-evidence li { margin: 0; }
+  .project-evidence a { display: inline-block; padding: 6px 0; text-underline-offset: 3px; }
+  .project-card h3, .featured-body h3 { overflow-wrap: anywhere; }
+  .project-data-note { font-size: 0.78em; color: #495057; line-height: 1.7; }
+  .featured-body .project-tags { margin-top: auto; }
+  .project-evidence a:focus-visible, .featured-card a:focus-visible, .project-card h3 a:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .featured-card { transition: none; }
+    .featured-card:hover { transform: none; }
+  }
 </style>
 
 <header>
@@ -116,9 +158,10 @@ author_profile: true
 </header>
 
 <p>
-  <span class="i18n-zh">精选开源项目，完整列表见 <a href="https://github.com/YeatsLiao?tab=repositories">GitHub</a>。</span>
-  <span class="i18n-en">Selected open source projects. See <a href="https://github.com/YeatsLiao?tab=repositories">GitHub</a> for the full list.</span>
+  <span class="i18n-zh">我参与的开源项目与做出来的作品。更多仓库见 <a href="https://github.com/YeatsLiao?tab=repositories">GitHub</a> 和 <a href="https://atomgit.com/yeatsliao1">AtomGit</a>。</span>
+  <span class="i18n-en">Open source contributions and projects I have built. More repositories on <a href="https://github.com/YeatsLiao?tab=repositories">GitHub</a> and <a href="https://atomgit.com/yeatsliao1">AtomGit</a>.</span>
 </p>
+<p class="project-data-note"><span class="i18n-zh">Star 为项目整体数据，更新于 {{ site.data.projects.verified_on }}；我的贡献见各项 PR、提交或 Issue 记录。</span><span class="i18n-en">Stars are project-wide counts, checked on {{ site.data.projects.verified_on }}. My contributions are linked as PRs, commits, or issues.</span></p>
 
 {% comment %} 封面：优先 image 字段，其次 GitHub OpenGraph 自动生成图 {% endcomment %}
 
@@ -135,8 +178,9 @@ author_profile: true
   </a>
   {% endif %}
   <div class="featured-body">
-    <h3><a href="{{ project.link }}">{{ project.name }}</a></h3>
+    <h3>{% if project.link %}<a href="{{ project.link }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
     <div class="project-desc"><span class="i18n-zh">{{ project.desc.zh }}</span><span class="i18n-en">{{ project.desc.en }}</span></div>
+    {% include project-contribution.html project=project %}
     <div class="project-tags">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
   </div>
 </div>
@@ -145,17 +189,21 @@ author_profile: true
 {% endfor %}
 
 {% for category in site.data.projects.categories %}
+{% assign category_items = category.items | where_exp: "item", "item.featured != true" %}
+{% if category_items.size > 0 %}
 <h2 class="project-section-title"><span class="i18n-zh">{{ category.name.zh }}</span><span class="i18n-en">{{ category.name.en }}</span></h2>
 
 <div class="project-grid">
   {% for project in category.items %}
   {% unless project.featured %}
   <div class="project-card">
-    <h3><a href="{{ project.link }}">{{ project.name }}</a></h3>
+    <h3>{% if project.link %}<a href="{{ project.link }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
     <div class="project-desc"><span class="i18n-zh">{{ project.desc.zh }}</span><span class="i18n-en">{{ project.desc.en }}</span></div>
+    {% include project-contribution.html project=project %}
     <div class="project-tags" style="margin-top: auto;">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
   </div>
   {% endunless %}
   {% endfor %}
 </div>
+{% endif %}
 {% endfor %}

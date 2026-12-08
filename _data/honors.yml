@@ -4,7 +4,7 @@
 #   name:  分组名（zh/en 双语）
 #   items: 证书列表，每条字段（组内按时间倒序排列，新的在前）：
 #     name:   证书/奖项名称（zh/en 双语，必填）
-#     period: 时间（必填，格式 yyyy-MM 或年份区间）
+#     period: 获证时间（选填，格式 yyyy-MM 或年份区间；无法核实时不填）
 #     image:  证书图片路径（选填）。图片放 images/certs/{平台}/ 目录下（如 images/certs/aliyun/xxx.jpg），
 #             把路径填到这里即可；不填则显示纯文字卡片。支持 jpg/png/webp/svg
 # 新增证书：图片压缩后放对应平台目录，在对应分组 items 中按时间倒序插入条目即可
@@ -246,6 +246,11 @@ award_groups:
       en: openGauss
     items:
       - name:
+          zh: openGauss 社区开源贡献实践
+          en: "openGauss Community Open Source Contribution Practice"
+        # 原件未注明获证日期，不使用有效期或 PDF 元数据推算。
+        image: images/certs/opengauss/opengauss-contribution.jpg
+      - name:
           zh: openGauss OGCA 初级认证
           en: openGauss OGCA Certification
         period: 2022-12
@@ -280,6 +285,11 @@ award_groups:
       zh: NVIDIA
       en: NVIDIA
     items:
+      - name:
+          zh: "NVIDIA 认证：Generative AI Multimodal Associate"
+          en: "NVIDIA-Certified Associate: Generative AI Multimodal"
+        period: 2026-10
+        image: images/certs/nvidia/nvidia-genai-multimodal-associate.jpg
       - name:
           zh: "NVIDIA 认证：Generative AI and LLMs Associate"
           en: "NVIDIA Certified Associate: Generative AI and LLMs"

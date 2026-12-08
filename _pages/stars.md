@@ -116,9 +116,10 @@ author_profile: true
 {% for category in site.data.stars.categories %}
 {% assign total = total | plus: category.items.size %}
 {% endfor %}
-<p class="stars-header"><span class="count">{{ total }} repos / {{ site.data.stars.categories.size }} categories</span></p>
+{% assign active_categories = site.data.stars.categories | where_exp: "category", "category.items.size > 0" %}
+<p class="stars-header"><span class="count">{{ total }} repos / {{ active_categories.size }} categories{% if site.data.stars.synced_at %} · <span class="i18n-zh">最近同步</span><span class="i18n-en">Last synced</span> <time datetime="{{ site.data.stars.synced_at }}">{{ site.data.stars.synced_at | date: "%Y-%m-%d" }}</time>{% endif %}</span></p>
 
-{% for category in site.data.stars.categories %}
+{% for category in active_categories %}
 <h2 class="star-section-title">
   <span class="i18n-zh">{{ category.name.zh }}</span>
   <span class="i18n-en">{{ category.name.en }}</span>
@@ -139,6 +140,6 @@ author_profile: true
 {% endfor %}
 
 <div class="stars-note">
-  <span class="i18n-zh">本页面由 GitHub Actions 每周自动同步</span>
-  <span class="i18n-en">This page is auto-synced weekly via GitHub Actions. </code></span>
+  <span class="i18n-zh">每周自动同步公开收藏，新项目先归入“待分类”，已有分类和中文说明保留。同步遇到错误时继续展示上次成功保存的内容。</span>
+  <span class="i18n-en">Public stars sync weekly. New repositories go to Inbox; curated categories and descriptions are preserved. If syncing fails, the last successful content remains available.</span>
 </div>

@@ -89,7 +89,7 @@ author_profile: true
     {% endif %}
     <div class="cert-info">
       <span class="cert-name"><span class="i18n-zh">{{ award.name.zh }}</span><span class="i18n-en">{{ award.name.en }}</span></span>
-      <span class="cert-period">{{ award.period }}</span>
+      {% if award.period %}<span class="cert-period">{{ award.period }}</span>{% endif %}
     </div>
   </div>
   {% endfor %}

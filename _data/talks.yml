@@ -1,0 +1,23 @@
+# 分享资料按内容维护。活动日期和现场参与未核实前，不从文件名或修改时间推算日期。
+- title:
+    zh: 做点有人愿意付钱的东西
+    en: Build Something People Are Willing to Pay For
+  context:
+    zh: TRAE Friends 湖州站 · OPC Talk
+    en: TRAE Friends Huzhou · OPC Talk
+  desc:
+    zh: 从真实需求到项目交付，聊 AI 能帮上什么忙，以及人仍然要做的判断、沟通与验证。
+    en: From real needs to delivery, exploring where AI helps and where human judgment, communication, and verification remain essential.
+  image: images/activities/ai-delivery-talk-cover.jpg
+  link: /sharing/ai-delivery/
+
+- title:
+    zh: 从 Vibe Coding 到 Spec Coding
+    en: From Vibe Coding to Spec Coding
+  context:
+    zh: TRAE 技术分享 · 物联网设备接入实战
+    en: TRAE Technical Talk · IoT Device Integration
+  desc:
+    zh: 结合设备接入中的实践，讲清如何先定义需求、接口与验收标准，再分模块实现和验证。
+    en: A practical approach to defining requirements, interfaces, and acceptance criteria before implementing and verifying device integrations module by module.
+  link: /sharing/spec-coding/

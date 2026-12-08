@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /activities/
-title: "活动"
+title: "活动与分享"
 author_profile: true
 ---
 
@@ -102,21 +102,53 @@ author_profile: true
     margin: 0;
   }
   .activity-photo {
+    width: 100%;
     max-width: 280px;
     border-radius: 6px;
     margin-top: 0.5em;
     display: block;
   }
+  .sharing-heading { margin: 1.5em 0 0.6em; font-size: 1.3em; }
+  .talk-item { display: flex; gap: 22px; padding: 1.2em 0; border-bottom: 1px solid #e9ecef; }
+  .talk-cover { flex: 0 0 34%; align-self: flex-start; }
+  .talk-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; border-radius: 6px; background: #f8f9fa; }
+  .talk-body { flex: 1; min-width: 0; }
+  .talk-body h3 { margin: 0 0 0.35em; font-size: 1.05em; line-height: 1.5; }
+  .talk-context { margin: 0 0 0.5em; font-size: 0.78em; color: #495057; }
+  .talk-desc { margin: 0 0 0.5em; color: #495057; font-size: 0.9em; line-height: 1.7; }
+  .talk-link { display: inline-block; padding: 6px 0; font-size: 0.85em; text-underline-offset: 3px; }
+  .talk-link:focus-visible, .year-nav a:focus-visible { outline: 2px solid #007bff; outline-offset: 3px; }
+  .year-heading { scroll-margin-top: 80px; }
+  .activity-desc { color: #495057; }
+  @media (max-width: 768px) {
+    .talk-item { flex-direction: column; gap: 14px; }
+    .talk-cover { flex: none; width: 100%; max-width: 420px; }
+  }
 </style>
 
 <header>
-  <h1 class="page__title">活动</h1>
+  <h1 class="page__title"><span class="i18n-zh">活动与分享</span><span class="i18n-en">Activities & Talks</span></h1>
 </header>
 
 <p>
-  <span class="i18n-zh">社区活动、内容创作与获奖记录时间线。</span>
-  <span class="i18n-en">A timeline of community activities, content creation, and awards.</span>
+  <span class="i18n-zh">整理技术分享中的想法，也记录参与社区、共创项目和动手实践的过程。</span>
+  <span class="i18n-en">Ideas from technical talks, alongside community participation, co-creation, and hands-on practice.</span>
 </p>
+
+<h2 class="sharing-heading"><span class="i18n-zh">分享主题</span><span class="i18n-en">Talks & Notes</span></h2>
+{% for talk in site.data.talks %}
+<article class="talk-item">
+  {% if talk.image %}<a class="talk-cover" href="{{ talk.link | relative_url }}"><img src="{{ talk.image | relative_url }}" alt="{{ talk.title.zh }} · 分享封面" loading="lazy" width="1280" height="720"></a>{% endif %}
+  <div class="talk-body">
+    <h3><span class="i18n-zh">{{ talk.title.zh }}</span><span class="i18n-en">{{ talk.title.en }}</span></h3>
+    <p class="talk-context"><span class="i18n-zh">{{ talk.context.zh }}</span><span class="i18n-en">{{ talk.context.en }}</span></p>
+    <p class="talk-desc"><span class="i18n-zh">{{ talk.desc.zh }}</span><span class="i18n-en">{{ talk.desc.en }}</span></p>
+    <a class="talk-link" href="{{ talk.link | relative_url }}"><span class="i18n-zh">查看分享提纲</span><span class="i18n-en">Read the talk notes</span></a>
+  </div>
+</article>
+{% endfor %}
+
+<h2 class="sharing-heading"><span class="i18n-zh">活动与社区记录</span><span class="i18n-en">Community Timeline</span></h2>
 
 {% assign sorted_activities = site.data.activities | sort: "date" | reverse %}
 {% assign activitiesByYear = sorted_activities | group_by_exp: "item", "item.date | date: '%Y'" %}
@@ -132,9 +164,9 @@ author_profile: true
 
 {% for activity in year.items %}
 <div class="activity-item">
-  <time class="cal-block" datetime="{{ activity.date }}">
+  <time class="cal-block" datetime="{% if activity.date_precision == 'month' %}{{ activity.date | date: '%Y-%m' }}{% else %}{{ activity.date | date: '%Y-%m-%d' }}{% endif %}">
     <span class="cal-month"><span class="i18n-zh">{{ activity.date | date: "%-m月" }}</span><span class="i18n-en">{{ activity.date | date: "%b" }}</span></span>
-    <span class="cal-day">{{ activity.date | date: "%-d" }}</span>
+    {% unless activity.date_precision == 'month' %}<span class="cal-day">{{ activity.date | date: "%-d" }}</span>{% endunless %}
   </time>
   <div class="activity-main">
     <h3 class="activity-title">

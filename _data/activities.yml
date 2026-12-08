@@ -7,6 +7,55 @@
 #   desc:  一句话描述，zh/en 双语（选填）
 #   link:  相关链接（选填）
 #   image: 活动照片，放 images/activities/ 下，命名 {YYYY-MM-DD}-{活动名}-{序号}.webp（选填）
+#   date_precision: month 时仅展示年月，避免把资料中的月份误写成精确日期。
+
+- date: 2026-11-24
+  title:
+    zh: SoduWork 开源代码贡献
+    en: Code Contributions to SoduWork
+  role:
+    zh: 贡献者
+    en: Contributor
+  desc:
+    zh: 权限确认卡片恢复与午夜时间解析两项修复先后合并，围绕实际使用中遇到的问题补充回归验证。
+    en: Contributed merged fixes for permission-card recovery and midnight scheduling, with regression checks for issues encountered in real use.
+  link: https://github.com/mdiri-ai/SoduWork/pull/996
+
+- date: 2026-10-20
+  title:
+    zh: 仓颉运行时 LinkedList 性能优化
+    en: LinkedList Performance Optimization in Cangjie Runtime
+  role:
+    zh: 贡献者
+    en: Contributor
+  desc:
+    zh: addLast、removeFirst 等热点操作的优化 PR 合入仓颉运行时主仓库。
+    en: A pull request optimizing hot operations including addLast and removeFirst was merged into the Cangjie runtime repository.
+  link: https://atomgit.com/Cangjie/cangjie_runtime/merge_requests/1616
+
+- date: 2026-07-29
+  title:
+    zh: plist4cj 仓颉移植适配
+    en: Cangjie Porting Contributions to plist4cj
+  role:
+    zh: 贡献者
+    en: Contributor
+  desc:
+    zh: LTS 1.0.5 与 STS 1.1.3 两项适配贡献合入社区主仓库。
+    en: Porting contributions for LTS 1.0.5 and STS 1.1.3 were merged into the community repository.
+  link: https://atomgit.com/cj-awesome/plist4cj/merge_requests/1
+
+- date: 2026-07-28
+  title:
+    zh: Eclipse Jifa 文档贡献
+    en: Documentation Contribution to Eclipse Jifa
+  role:
+    zh: 贡献者
+    en: Contributor
+  desc:
+    zh: 根据近期代码变更同步项目文档，相关 PR 已合并。
+    en: Updated project documentation to match recent code changes; the pull request was merged.
+  link: https://github.com/eclipse-jifa/jifa/pull/393
 
 - date: 2026-04-11
   title:
@@ -21,6 +70,7 @@
   link: https://github.com/YeatsLiao/huzhou-playbox
 
 - date: 2026-05-01
+  date_precision: month
   title:
     zh: 华为鲲鹏社区 5 月精选博文
     en: Huawei Kunpeng Community Featured Posts (May)
@@ -33,6 +83,7 @@
   link: https://developer.huawei.com/home/forum/kunpeng/
 
 - date: 2025-12-01
+  date_precision: month
   title:
     zh: 昇腾社区体验官活动
     en: Ascend Community Experience Officer Program
@@ -45,6 +96,7 @@
   link: https://www.hiascend.com/
 
 - date: 2025-06-01
+  date_precision: month
   title:
     zh: 六年 CSDN 博主路
     en: Six Years as a CSDN Blogger
@@ -57,6 +109,7 @@
   link: https://blog.csdn.net/qq_46207024
 
 - date: 2023-03-01
+  date_precision: month
   title:
     zh: CSDN 2022 博客之星评选
     en: CSDN 2022 Blog Star Awards

@@ -37,6 +37,7 @@ author:
   facebook         :
   foursquare       :
   github           : "YeatsLiao"
+  atomgit          : "https://atomgit.com/yeatsliao1"
   google_plus      :
   keybase          :
   instagram        :
@@ -60,7 +61,7 @@ author:
   yuque            :
   juejin           :
   aliyun           :
-  tencentcloud     : https://developer.cloud.tencent.com/user/10178976
+  # tencentcloud   : https://developer.cloud.tencent.com/user/10178976
   xiaohongshu      : https://www.xiaohongshu.com/user/profile/65dd96f0000000000d026da8
   wechat_official  : "夜知猩球"
   wechat_qrcode    : images/site/wechat-qrcode.jpg
@@ -95,6 +96,8 @@ exclude:
   - gulpfile.js
   - log
   - node_modules
+  - scripts
+  - tests
   - package.json
   - tmp
   - vendor

@@ -1,0 +1,15 @@
+{% assign entry = include.project %}
+{% if entry.stars or entry.role %}
+<div class="project-meta">
+  {% if entry.stars %}<span class="project-stars"><span class="i18n-zh">项目 Star</span><span class="i18n-en">Project stars</span> <strong>{{ entry.stars }}</strong></span>{% endif %}
+  {% if entry.role %}<span class="project-role"><span class="i18n-zh">{{ entry.role.zh }}</span><span class="i18n-en">{{ entry.role.en }}</span></span>{% endif %}
+</div>
+{% endif %}
+{% if entry.contribution %}
+<p class="project-contribution"><strong><span class="i18n-zh">我的贡献：</span><span class="i18n-en">My contribution: </span></strong><span class="i18n-zh">{{ entry.contribution.zh }}</span><span class="i18n-en">{{ entry.contribution.en }}</span></p>
+{% endif %}
+{% if entry.evidence %}
+<ul class="project-evidence">
+  {% for evidence in entry.evidence %}<li><a href="{{ evidence.url | escape }}"><span class="i18n-zh">{{ evidence.label.zh }}</span><span class="i18n-en">{{ evidence.label.en }}</span></a></li>{% endfor %}
+</ul>
+{% endif %}
