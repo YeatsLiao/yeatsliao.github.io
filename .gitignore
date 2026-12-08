@@ -1,4 +1,5 @@
 _site/
+__pycache__/
 push.sh
 .DS_Store
 *.code-workspace
