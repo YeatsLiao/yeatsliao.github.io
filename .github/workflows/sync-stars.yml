@@ -1,27 +1,31 @@
-name: Sync GitHub Stars
+name: Sync Stars and Deploy Website
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '17 2 * * 1'  # 每周一北京时间 10:17，实际执行可能延迟
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
+  contents: read
 
 concurrency:
-  group: sync-github-stars
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
-  sync:
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-python@v7
         with:
@@ -33,38 +37,40 @@ jobs:
       - name: Verify sync safeguards
         run: python -m unittest discover -s tests -p 'test_sync_stars.py' -v
 
+      # 分类和手写简介以主分支为准；最新 Star 只写入本次构建，不推送受保护分支。
+      # 同步或构建失败时停止发布，线上保留最后一次成功的网站。
       - name: Fetch and sync public stars
         env:
           GH_TOKEN: ${{ github.token }}
           STARS_USER: YeatsLiao
         run: python scripts/sync_stars.py
 
-      - name: Commit if changed
-        id: commit
-        env:
-          BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _data/stars.yml
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit -m "chore: sync github stars $(date -u +%Y-%m-%d)"
-          for attempt in 1 2 3; do
-            git pull --rebase origin "$BRANCH"
-            if git push origin "HEAD:$BRANCH"; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          done
-          echo "Push failed after three attempts; no history was overwritten."
-          exit 1
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
 
-      # GITHUB_TOKEN 创建的提交不会自动触发分支型 Pages 构建，因此显式请求。
-      - name: Request GitHub Pages rebuild
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Build Jekyll site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+          future: true
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
